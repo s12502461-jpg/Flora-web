@@ -177,3 +177,11 @@ button:hover {
   border-radius: 8px;
   background-color: #f6d5e0;
 }
+/* Mobile */
+@media screen and (max-width: 768px) {
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+}

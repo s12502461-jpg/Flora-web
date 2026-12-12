@@ -19,22 +19,14 @@
     <section id="home" class="page active">
       <div class="flora-box">
         <div class="flora-text">
-          <h2>Hande made with love</h2>
+          <h2>Handemade with love</h2>
         </div>
         <div class="logo-box">
           <img src="images/flora.logo.png" alt="Flora Logo" class="logo-img" />
         </div>
       </div>
-
-      <div class="photo-grid">
-        <div class="photo-card">
-            <img src="tulip.jpg" alt="Tulip">
-        </div>
-        <div class="photo-card">photo</div>
-        <div class="photo-card">photo</div>
-        <div class="photo-card">photo</div>
-      </div>
-
+      <h2> the bestseller</h2>
+      <div class="photo-grid" id="bestSeller"></div>
       <div class="note-box">
         <label for="heartNote">♡ A little note from your heart</label>
         <input type="text" id="heartNote" placeholder="Write a sweet note..." />
@@ -50,10 +42,17 @@
 
     <section id="shop" class="page">
       <h2>Shop</h2>
+    <div class="categories">
+      <button type="button">All</button>
+      <button type="button">Flowers</button>
+      <button type="button">Bouquets</button>
+      <button type="button">Gift</button>
+    </div>
 
-      <div class="shop-controls">
-        <input type="search" id="searchInput" placeholder="Search for a flowers" />
-      </div>
+       <div id="productsContainer" class="products-container"></div>
+    </section>
+  </main>
+    
 
   <script src="index.js"></script>
 </body>

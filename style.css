@@ -5,9 +5,9 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: cursive;
   background-color: #fbf6f8;
-  color: #282326;
+  color: #684559;
   padding: 20px;
 }
 
@@ -71,8 +71,11 @@ button:hover {
 
 .flora-text h2 {
   font-style: italic;
-  font-size: 28px;
-  margin-bottom: 6px;
+  font-size: 35px;
+  margin-bottom: 5px;
+  line-height: 1.3;
+  font-weight: 500;
+  text-align: left;
 }
 
 .logo-box {
@@ -176,11 +179,64 @@ button:hover {
   border-radius: 8px;
   background-color: #f6d5e0;
 }
-/* Mobile */
-@media screen and (max-width: 768px) {
-    .products {
-        display:grid;
-        grid-template-columns: 1fr;
+@media (max-width:768px) {
+   body {
+        padding-bottom: 75px;
     }
-
+     .main-nav{
+    display: none;
 }
+.flora-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+  }
+  .flora-text {
+    text-align: left;
+    flex: 1;
+    width: 100%;
+  }
+
+    
+  }
+
+.cart-icon img {
+  width: 36px;
+  display: block;
+}
+#count {
+  position: absolute;          
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;          
+  background: #2b211a;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card button {
+  margin-top: 12px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #5a4636;
+  color: #fffaf3;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.card button:hover { background: #a07855; }
+.card button:focus { outline: 3px solid #a07855; outline-offset: 2px; }

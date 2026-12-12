@@ -18,3 +18,4 @@ let products = [
     card.appendChild(img)
     bestseller.appendChild(card)
     }
+

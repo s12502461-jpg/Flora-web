@@ -2,12 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Flora — Made with love</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Flora — Made with love</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
     <h1 class="brand">flora</h1>
+     <div class="cart-info">
+      <div class="cart-icon">
+        <img src="images/bag (1).svg" alt="Cart">
+        <span id="count">0</span>
+      </div>
+      <p id="total">Total: 0 ₪</p>
+    </div>
     <nav class="main-nav">
       <button type="button" onclick="showPage('home')">Home</button>
       <button type="button" onclick="showPage('shop')">Shop</button>
@@ -19,10 +27,10 @@
     <section id="home" class="page active">
       <div class="flora-box">
         <div class="flora-text">
-          <h2>Handemade with love</h2>
+          <h2>Handemade<br> with love</h2>
         </div>
         <div class="logo-box">
-          <img src="images/flora.logo.png" alt="Flora Logo" class="logo-img" />
+          <img src="images/flora logo.png" alt="Flora Logo" class="logo-img" />
         </div>
       </div>
       <h2> the bestseller</h2>
@@ -52,8 +60,5 @@
        <div id="productsContainer" class="products-container"></div>
     </section>
   </main>
-    
-
   <script src="index.js"></script>
 </body>
-</html>

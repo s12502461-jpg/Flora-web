@@ -1,11 +1,12 @@
 console.log("hello world")
+//procuct array
   let products = [
-{  name : "Tulip", price: 10,image: "images/tulip.webp.webp" },
-    {name: "Rose", price: 15, image: "images/Rose Bouquet.webp.webp"},
-    {name: "Lavender", price: 10, image: "images/lavender.webp.webp"},
-    {name:"orchid",price:12,image:"images/orchid.webp.webp"},
-    {name:"Colorful Spring Bouquet",price:160,image:"images/Colorful Spring Bouquet.webp.webp"},
-    {name:"Sunflower Bouquet",price:12,image:"images/Sunflowers.webp.webp"},
+{  name : "Tulip", price: 10,image: "images/tulip.webp.webp",colors:["pink","white","red","blue"]},
+    {name: "Rose", price: 15, image: "images/Rose Bouquet.webp.webp",colors:["pink","white","red","blue"]},
+    {name: "Lavender", price: 10, image: "images/lavender.webp.webp",colors:["pink","white","red","blue"]},
+    {name:"orchid",price:12,image:"images/orchid.webp.webp",colors:["pink","white","red","blue"]},
+    {name:"Colorful Spring Bouquet",price:160,image:"images/Colorful Spring Bouquet.webp.webp",colors:["pink","white","red","blue"]},
+    {name:"Sunflower Bouquet",price:12,image:"images/Sunflowers.webp.webp",colors:["pink","white","red","blue"]},
 ]
 // Display products in Shop
 
@@ -36,17 +37,8 @@ function displayProducts() {
     // Add to Cart button
     let button = document.createElement("button");
     button.textContent = "Add to Cart ♡";
-
     button.addEventListener("click", function() {
-
-      cartCount++;
-      cartTotal += products[i].price;
-
-      document.querySelector("#count").textContent = cartCount;
-
-      document.querySelector("#total").textContent =
-        "Total: " + cartTotal + " ₪";
-
+    addToCart(products[i]);
     });
 
     card.appendChild(img);
@@ -61,6 +53,14 @@ function displayProducts() {
 // Cart variables
 let cartCount = 0;
 let cartTotal = 0;
+//add to cart function
+function addToCart(product) {
+  cartCount++;
+  cartTotal += product.price;
+  document.querySelector("#count").textContent =cartCount;
+  document.querySelector("#total").textContent =
+  "Total: " + cartTotal + " ₪";
+}
 
 // Show products
 displayProducts();
@@ -112,5 +112,59 @@ card.appendChild(price)
 // Add to Cart button
 let button = document.createElement("button");
 button.textContent = "Add to Cart ♡";
+button.addEventListener("click", function() {
+    addToCart(products[i]);
+});
 card.appendChild(button) ;
 }
+let productDetails =document.querySelector("#productDetails");
+let detailsImage = document.querySelector ("#detailsImage");
+let detailsName = document.querySelector ("#detailsName");
+let detailsPrice = document.querySelector ("#detailsPrice");
+let colorOptions = document.querySelector ("#colorOptions");
+let backBtn = document.querySelector ("#backBtn");
+let addToCartBtn = document.querySelector("#addToCartBtn");
+let selectedColor = "";
+let selectedProduct = null;
+function openProductDetails(product){
+bestSeller.style.display ="none";
+productDetails.style.display="block";
+detailsImage.src =product.image;
+detailsName.innerText = product.name;
+detailsPrice.innerText = product.price +"₪";
+colorOptions.innerHTML="";
+selectedColor="";
+selectedProduct= product;
+for (let i =0; i<product.colors.length; i++){
+  let color =document.createElement("button");
+  color.innerText=product.colors[i];
+  color.addEventListener("click",function(){
+    selectedColor=product.colors[i];
+  });
+  colorOptions.appendChild(color);
+   }
+}
+
+backBtn.addEventListener("click", function() {
+
+    productDetails.style.display = "none";
+
+    bestSeller.style.display = "block";
+
+});
+
+addToCartBtn.addEventListener("click", function() {
+
+    if (selectedColor == "") {
+    } else {
+
+addToCart(selectedProduct);
+alert("Added to Cart!");
+        
+
+        alert("Added to Cart!");
+
+    }
+
+});
+

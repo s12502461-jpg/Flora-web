@@ -194,7 +194,7 @@ button:hover {
   align-self: center;
   padding: 9px 22px;
   border-radius: 25px;
-  background-color: #d37299;
+  background-color: #e58aaf;
   color: white;
   border: none;
   font-size: 13px;
@@ -203,7 +203,7 @@ button:hover {
 }
 
 .product-card button:hover {
-  background-color: #a94e76;
+  background-color: #b04d75;
   transform: scale(1.04);
 }
 @media (max-width:768px) {
@@ -264,7 +264,7 @@ button:hover {
   width: 22px;
   height: 22px;
   border-radius: 50%;          
-  background: #2b211a;
+  background: #d56a95;
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: bold;
@@ -278,14 +278,14 @@ button:hover {
   padding: 8px 18px;
   border: none;
   border-radius: 20px;
-  background: #5a4636;
+  background:#d982a4 ;
   color: #fffaf3;
   font-size: 0.95rem;
   cursor: pointer;
 }
 
-.card button:hover { background: #a07855; }
-.card button:focus { outline: 3px solid #a07855; outline-offset: 2px; }
+.card button:hover { background:#ec78b2 ; }
+.card button:focus { outline: 3px solid #E8C7B9 ; outline-offset: 2px; }
 
 #total {
   font-weight: bold;

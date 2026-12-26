@@ -216,7 +216,6 @@ function showCart() {
     item.appendChild(name);
     item.appendChild(quantity);
     item.appendChild(price);
-
     container.appendChild(item);
   }
 

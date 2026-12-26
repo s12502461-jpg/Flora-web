@@ -53,14 +53,6 @@ function displayProducts() {
 // Cart variables
 let cartCount = 0;
 let cartTotal = 0;
-//add to cart function
-function addToCart(product) {
-  cartCount++;
-  cartTotal += product.price;
-  document.querySelector("#count").textContent =cartCount;
-  document.querySelector("#total").textContent =
-  "Total: " + cartTotal + " ₪";
-}
 
 // Show products
 displayProducts();
@@ -160,13 +152,8 @@ addToCartBtn.addEventListener("click", function() {
 
 addToCart(selectedProduct);
 alert("Added to Cart!");
-        
-
-        alert("Added to Cart!");
-
-    }
-
-});
+      
+} );
 let cart = [];
 
 function addToCart(product) {

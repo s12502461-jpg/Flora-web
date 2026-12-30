@@ -156,11 +156,24 @@ button:hover {
   gap: 10px;
 }
 
-.categories {
+#shop .categories {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: row;
+  justify-content: flex-start !important;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: 100%;
+  margin: 15px 0;
+  padding: 0;
+  text-align: left;
 }
+
+.categories button {
+  white-space: nowrap;
+}
+
+
 
 .product-card {
   background-color: #ffffff;
@@ -178,11 +191,14 @@ button:hover {
 }
 
 .product-img {
-  width: 150px;
-  height: 140px;
-  object-fit: cover;
+  width: 100px;
+  height: 180px;
+  object-fit: contain;
+  object-position: center;
   border-radius: 10px;
   background-color: #f6d5e0;
+  display: block;
+
 }
 .product-price {
   font-size: 17px;
@@ -207,28 +223,34 @@ button:hover {
   transform: scale(1.04);
 }
 @media (max-width:480px) {
-   .main-nav  {
-        display: none;
-    }
-  
-.flora-box {
+  #produc-img {
+    height: 130px;
+  }
+
+  .main-nav {
+    display: flex;
+  }
+
+  .flora-box {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
   }
+
   .logo-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    
   }
+
   .flora-text {
     text-align: left;
     flex: 1;
     width: 100%;
   }
+
   .product-card {
     padding: 9px;
   }
@@ -236,7 +258,8 @@ button:hover {
   .product-img {
     height: 135px;
   }
-.product-price {
+
+  .product-price {
     font-size: 14px;
   }
 
@@ -244,7 +267,6 @@ button:hover {
     padding: 8px 12px;
     font-size: 11px;
   }
-      
 }
   .cart-icon {
   position: relative;
@@ -297,17 +319,18 @@ h1{
   text-align:center;
   letter-spacing: 1px;
 }
-shop {
+#shop {
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
   gap: 25px;
 }
+
 #bestSeller{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap: 25px;
+  display:grid;
+  grid-template-columns: repeat(3 ,220px);
+  justify-content:;
+  gap: 2PX;
 }
 .card {
   background-color: #f6d5e0;
@@ -321,7 +344,9 @@ shop {
   width: 100%;
   height: 150px;
   object-fit: cover;
+  object-position: center;
   border-radius: 10px;
+  display: block;
 }
 .card h3{
   font-family: Georgia, 'Times New Roman', Times, serif;
@@ -354,4 +379,117 @@ shop {
     display: block;
     margin: 20px auto;
     border-radius: 15px;
+}
+#productsContainer {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  padding: 20px;
+}
+.product-card{
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #f0dfe5;
+}
+.selected-color {
+  background-color: #d982a4;
+  color: white;
+  border: 2px solid #a94f75;
+}
+/* My Account Page */
+
+#account {
+    padding: 30px;
+    text-align: center;
+}
+
+.account-Welcome {
+    color: #87405f;
+    margin: 10px 0 25px;
+}
+
+/* Vertical Account Menu */
+
+.account-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.account-menu button {
+    width: 100%;
+    padding: 16px;
+    background-color: #f6d5e0;
+    color: #87405f;
+    border: 1px solid #ead9df;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.account-menu button:hover {
+    background-color: #d982a4;
+    color: white;
+}
+
+/* Account Sections */
+
+.account-panel {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: #fff8fa;
+    border: 1px solid #ead9df;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.account-panel h3 {
+    color: #b04d75;
+    margin-bottom: 20px;
+}
+
+.account-panel label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+.account-panel input:not([type="radio"]) {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5b8c9;
+    border-radius: 8px;
+}
+
+.account-panel button {
+    padding: 10px 20px;
+    margin-top: 15px;
+    background-color: #f6d5e0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    #account {
+        padding: 15px;
+    }
+
+    .account-panel {
+        padding: 15px;
+    }
+
+    .account-menu button {
+        padding: 14px;
+    }
 }

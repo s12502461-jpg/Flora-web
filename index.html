@@ -37,10 +37,10 @@
       <div class="photo-grid" id="bestSeller"></div>
       <div id="productDetails" style="display: none ;">
         <button id="backBtn">Back to Home</button>
-        <img id="detailsImage"src=""alt="">
+        <img id="detailsImage"src="" alt="">
         <h2 id="detailsName"></h2>
         <p id="detailsPrice"></p>
-        <h3>"Choose Your Color"</h3>
+        <h3>Choose Your Color</h3>
         <div id="colorOptions"></div>
         <button id="addToCartBtn">Add to cart</button>
       </div>
@@ -59,13 +59,12 @@
 
     <section id="shop" class="page">
       <h2>Shop</h2>
-      <div id="productsContainer" class="products-container"></div>
     <div class="categories">
       <button type="button">All</button>
       <button type="button">Flowers</button>
       <button type="button">Bouquets</button>
-      <button type="button">Gift</button>
     </div>
+     <div id="productsContainer" class="products-container"></div>
     </section>
     <section id="cart" class="page">
 
@@ -83,59 +82,199 @@
 <section id="account" class="page">
 
     <h2>My Account </h2>
-    <p>Manage your personal information</p>
+<p class="account-Welcome">Welcome to Flora </p>
+<div id="accountMenu" class="account-menu">
+<button type="button" onclick="openAccountSection ('personalInfo')">
+   ♡ Personal Information
+</button>
+ <button type="button" onclick="openAccountSection('orders')">
+            📦 Your Orders
+        </button>
 
-    <div class="account-box">
+        <button type="button" onclick="openAccountSection('payment')">
+            💳 Payment Methods
+        </button>
+
+        <button type="button" onclick="openAccountSection('favorites')">
+            ♡ Favorites
+        </button>
+
+        <button type="button" onclick="openAccountSection('support')">
+            Help & Support
+        </button>
+
+        <button type="button" onclick="openAccountSection('about')">
+            🌸 About Flora
+        </button>
+
+        <button type="button" onclick="openAccountSection('login')">
+            Log In
+        </button>
+
+        <button type="button" onclick="logout()" class="logout-button">
+            Log Out
+        </button>
+
+    </div>
+
+
+    <!-- Personal Information -->
+    <div id="personalInfo" class="account-panel">
 
         <h3>Personal Information</h3>
 
-        <form class="account-form">
+        <label>Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your name">
 
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" placeholder="Enter your full name">
+        <label>Email Address</label>
+        <input type="email" id="userEmail" placeholder="Enter your email">
 
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="Enter your email">
+        <label>Phone Number</label>
+        <input type="tel" id="userPhone" placeholder="Enter your phone number">
 
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" placeholder="Enter your phone number">
+        <label>City</label>
+        <input type="text" id="userCity" placeholder="Enter your city">
 
-            <h3>My Address</h3>
+        <label>Street Address</label>
+        <input type="text" id="userStreet" placeholder="Enter your street">
 
-            <label for="city">City</label>
-            <input type="text" id="city" placeholder="Enter your city">
+        <button type="button" onclick="savePersonalInfo()">Save Changes</button>
 
-            <label for="street">Street Address</label>
-            <input type="text" id="street" placeholder="Enter your street address">
+        <button type="button" onclick="backToAccount()">Back</button>
 
-            <label for="building">Building / Apartment</label>
-            <input type="text" id="building" placeholder="Building or apartment number">
+    </div>
 
-            <label for="notes">Delivery Notes</label>
-            <textarea id="notes" rows="3" placeholder="Additional delivery details"></textarea>
 
-            <button type="submit">Save Changes </button>
+    <!-- Your Orders -->
+    <div id="orders" class="account-panel">
 
-        </form>
+        <h3>Your Orders</h3>
+        <p id="ordersMessage">You have no orders yet.</p>
+
+        <button type="button" onclick="backToAccount()">Back</button>
+
+    </div>
+
+
+    <!-- Payment Methods -->
+    <div id="payment" class="account-panel">
 
         <h3>Payment Methods</h3>
-        <p>Manage your payment options</p>
+        <p>Choose your preferred payment method.</p>
 
-        <h3>Favorites </h3>
-        <p>View your favorite products</p>
+        <label>
+            <input type="radio" name="paymentMethod" value="Cash on Delivery">
+            Cash on Delivery
+        </label>
+
+        <label>
+            <input type="radio" name="paymentMethod" value="Credit Card">
+            Credit Card
+        </label>
+
+        <button type="button" onclick="savePayment()">Save</button>
+        <button type="button" onclick="backToAccount()">Back</button>
+
+    </div>
+
+
+    <!-- Favorites -->
+    <div id="favorites" class="account-panel">
+
+        <h3>My Favorites ♡</h3>
+        <div id="favoritesContainer"></div>
+
+        <button type="button" onclick="backToAccount()">Back</button>
+
+    </div>
+
+
+    <!-- Help & Support -->
+    <div id="support" class="account-panel">
 
         <h3>Help & Support</h3>
+        <p>Need help? Contact us!</p>
 
-        <h3>About Flora</h3>
-        <p>Handmade with love </p>
+        <p>Instagram: @flora.ps20</p>
+        <p>Email: [Your Email]</p>
 
-        <h3>Settings</h3>
+        <button type="button" onclick="backToAccount()">Back</button>
+
+    </div>
+
+
+    <!-- About Flora -->
+    <div id="about" class="account-panel">
+
+        <h3>About Flora 🌸</h3>
+
+        <p>
+            Flora is a handmade flower shop.
+            We create beautiful flowers and gifts with love.
+        </p>
+
+        <button type="button" onclick="backToAccount()">Back</button>
+
+    </div>
+
+
+    <!-- Log In -->
+    <div id="login" class="account-panel">
+
+        <h3>Welcome Back ♡</h3>
+
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email">
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password">
+
+        <label>Phone Number</label>
+        <input type="tel" id="loginPhone" placeholder="Enter your phone number">
+
+        <button type="button" onclick="login()">Log In</button>
+
+        <p>Don't have an account?</p>
+
+        <button type="button" onclick="openAccountSection('signup')">
+            Sign Up
+        </button>
+
+        <button type="button" onclick="backToAccount()">Back</button>
+
+    </div>
+
+
+    <!-- Sign Up -->
+    <div id="signup" class="account-panel">
+
+        <h3>Create Your Account ♡</h3>
+
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="Enter your name">
+
+        <label>Email Address</label>
+        <input type="email" id="signupEmail" placeholder="Enter your email">
+
+        <label>Password</label>
+        <input type="password" id="signupPassword" placeholder="Create a password">
+
+        <label>Phone Number</label>
+        <input type="tel" id="signupPhone" placeholder="Enter your phone number">
+
+        <button type="button" onclick="signup()">Create Account</button>
+
+        <button type="button" onclick="openAccountSection('login')">
+            Back to Log In
+        </button>
 
     </div>
 
 </section>
-
+    
   </main>
+  <script src="product.js"></script>
+  <script src="cart.js"></script>
   <script src="index.js"></script>
 </body>
 </html>
